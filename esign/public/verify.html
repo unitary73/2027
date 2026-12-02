@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전자서명 문서 진위 확인</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top"><h1>전자서명 문서 진위 확인</h1></header>
+<main style="max-width:640px">
+  <div class="card">
+    <p>서명 완료 메일로 받은 PDF를 넣으면, 이 시스템에서 만든 원본 그대로인지 확인합니다.
+      <span class="muted">파일은 서버로 보내지 않고, 이 컴퓨터에서 계산한 고유값(SHA-256)만 비교합니다.</span></p>
+    <div class="drop" id="drop">여기에 PDF를 끌어다 놓거나 눌러서 고르세요</div>
+    <input type="file" id="file" accept="application/pdf,.pdf" class="hidden">
+    <div id="out" style="margin-top:16px"></div>
+  </div>
+</main>
+<script type="module" src="/static/verify.js"></script>
+</body>
+</html>

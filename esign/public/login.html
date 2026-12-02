@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전자서명 관리자 로그인</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main style="max-width:400px;padding-top:12vh">
+  <form class="card" id="f">
+    <h2>전자서명 관리자 로그인</h2>
+    <label for="email">이메일</label>
+    <input type="email" id="email" autocomplete="username" required>
+    <label for="pw">비밀번호</label>
+    <input type="password" id="pw" autocomplete="current-password" required>
+    <div class="error" id="err"></div>
+    <button class="primary" style="width:100%;margin-top:8px">로그인</button>
+  </form>
+</main>
+<script type="module" src="/static/login.js"></script>
+</body>
+</html>
