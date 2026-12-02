@@ -1,0 +1,21 @@
+# /etc/systemd/system/esign.service
+# 서버가 켜질 때 전자서명 프로그램도 자동으로 켜지게 한다.
+[Unit]
+Description=WDU e-signature
+After=network.target
+
+[Service]
+User=esign
+WorkingDirectory=/opt/esign
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+Environment=NODE_ENV=production
+Environment=NODE_NO_WARNINGS=1
+# 보안: 프로그램 폴더 밖은 읽기만, data 폴더만 쓰기 허용
+ProtectSystem=strict
+ReadWritePaths=/opt/esign/data
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
